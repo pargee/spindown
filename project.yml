@@ -1,0 +1,49 @@
+name: Spindown
+options:
+  bundleIdPrefix: com.spindown
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "18.0"
+
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift.git
+    from: "2.41.0"
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS.git
+    from: "8.0.0"
+
+targets:
+  Spindown:
+    type: application
+    platform: iOS
+    sources:
+      - path: Spindown
+    settings:
+      base:
+        INFOPLIST_FILE: Spindown/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.spindown.app
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+    dependencies:
+      - package: Supabase
+        product: Supabase
+      - package: GoogleSignIn
+        product: GoogleSignIn
+
+  SpindownTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SpindownTests
+    dependencies:
+      - target: Spindown
